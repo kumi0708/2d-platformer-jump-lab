@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jump Lab — 2D Platformer Jump Feel</title>
+<meta name="description" content="可変ジャンプ・コヨーテタイム・先行入力・角補正・壁ジャンプを1つずつON/OFFして体感できる2Dプラットフォーマーの実験場">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 8 8 15 1 8z' fill='%23ff5fb4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="logo">◆</span> Jump Lab <small>2D Platformer Jump Feel</small></h1>
+  <div class="hdr-btns">
+    <button id="lang">EN</button>
+    <a class="gh" href="https://github.com/kumi0708/2d-platformer-jump-lab" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div class="touchpad">
+      <button data-touch="l" aria-label="left">◀</button>
+      <button data-touch="r" aria-label="right">▶</button>
+      <button data-touch="j" class="jump" aria-label="jump">JUMP</button>
+    </div>
+    <p class="help" data-i18n="help"></p>
+  </div>
+  <aside>
+    <section>
+      <h2 data-i18n="features"></h2>
+      <div id="features"></div>
+      <div class="row">
+        <button id="allOn" data-i18n="allOn"></button>
+        <button id="allOff" data-i18n="allOff"></button>
+      </div>
+    </section>
+    <section class="opts">
+      <label><input type="checkbox" id="debug"> <span data-i18n="debug"></span></label>
+      <label><input type="checkbox" id="sound" checked> <span data-i18n="sound"></span></label>
+      <button id="restart" data-i18n="restart"></button>
+    </section>
+    <section>
+      <h2 data-i18n="stats"></h2>
+      <div id="stats" class="grid"></div>
+    </section>
+    <section>
+      <h2 data-i18n="live"></h2>
+      <div id="live" class="grid mono"></div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
