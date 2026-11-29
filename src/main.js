@@ -227,6 +227,7 @@ window.lab = {
     const p = state.p;
     Object.assign(p, createPlayer(x * TILE, y * TILE - 11));
     state.dead = false; state.px = p.x; state.py = p.y;
+    state.time = 0; state.finished = false; level.gems.forEach((g) => (g.got = false));
     R.scarfReset = true; R.trail.length = 0; R.particles.length = 0; R.flashes.length = 0; R.ghosts.length = 0;
     R.banner = null; R.cam.x = p.x - 160; R.cam.y = p.y - 100;
     for (let i = 0; i < 90; i++) R.update(1 / 60, p, p.x, p.y); // カメラとマフラーを落ち着かせる

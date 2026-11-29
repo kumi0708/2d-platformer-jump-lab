@@ -19,7 +19,7 @@ Based on the article [How to make platformer jumps feel good: variable height, c
 All numbers are the Celeste values quoted there (8 px tiles, 60 ticks per second).
 
 > **▶ Play now: https://kumi0708.github.io/2d-platformer-jump-lab/**
-> (keyboard on desktop, on-screen buttons on phones)
+> (keyboard on desktop, on-screen buttons on phones; it's an easy course with plenty of checkpoints)
 
 ---
 
@@ -60,11 +60,11 @@ The course has five areas, and each one is built so that one technique really ma
 
 | Area | What it tests |
 |---|---|
-| **A. Variable jump** | A low tunnel with ceiling spikes. Full jumps hit them, so you need short hops |
-| **B. Coyote time** | 5–6 tile gaps. Run to the very edge before you jump, and late jumps still count |
-| **C. Corner correction** | Three ceilings with holes exactly as wide as the player (8 px) |
-| **D. Wall jump** | Climb a 4-tile-wide shaft by kicking off the walls |
-| **E. Finale** | Drop between platforms over a field of spikes to reach the goal |
+| **A. Variable jump** | A tunnel with ceiling spikes. Only a full jump reaches them, so a slightly shorter hop is enough |
+| **B. Coyote time** | Two 4-tile gaps. Run to the very edge before you jump, and late jumps still count |
+| **C. Corner correction** | Climb through 2-tile holes in three ceilings. Clip a corner and you still slide in |
+| **D. Wall jump** | A 4-tile-wide shaft. Wall-kick straight up, or climb the alternating ledges like stairs |
+| **E. Finale** | Drop down the platforms, then run past two short spike strips to the goal |
 
 The **Saves** panel counts, live, how many times coyote time, buffering and corner correction actually kicked in.
 Most players never notice how often these rescue them.
@@ -195,7 +195,7 @@ if (f.cornerCorrection && p.vy < 0) {
 }
 ```
 
-Area C's holes are **exactly 8 px wide, the same as the player**. Without correction even a 1 px offset bonks.
+Area C's holes are 16 px wide (twice the player), but a running jump still tends to clip a corner. With correction, offsets up to 4 px simply don't count.
 
 | OFF: 3 px off → `BONK` | ON: `CORNER +3px`, slides into the hole |
 |:-:|:-:|
